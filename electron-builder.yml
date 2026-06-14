@@ -1,0 +1,22 @@
+appId: dev.anchor.app
+productName: Anchor
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!{.eslintcache,eslint.config.mjs,.prettierrc.yaml,.prettierignore}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!docs/*'
+asarUnpack:
+  - resources/**
+mac:
+  category: public.app-category.healthcare-fitness
+  target:
+    - dmg
+win:
+  target:
+    - nsis
+linux:
+  target:
+    - AppImage
+  category: Utility

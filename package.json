@@ -1,0 +1,43 @@
+{
+  "name": "anchor",
+  "productName": "Anchor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A desktop wellness companion for engineers who live in Claude Desktop — passively senses sustained work strain and nudges short recovery breaks. Local-only, no content capture.",
+  "author": "Gayatri Swaminathan",
+  "main": "./out/main/index.js",
+  "type": "module",
+  "engines": { "bun": ">=1.0.0" },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "bun run typecheck && electron-vite build",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
+    "typecheck": "bun run typecheck:node && bun run typecheck:web",
+    "native:rebuild": "electron-builder install-app-deps",
+    "build:mac": "bun run build && electron-builder --mac --publish never",
+    "build:win": "bun run build && electron-builder --win --publish never",
+    "build:linux": "bun run build && electron-builder --linux AppImage --publish never"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "uiohook-napi": "^1.5.2"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.7.0"
+  }
+}
