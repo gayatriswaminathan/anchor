@@ -30,6 +30,9 @@ function createWindow(): BrowserWindow {
   } else {
     w.loadFile(join(__dirname, '../renderer/index.html'))
   }
+  // Show the dashboard once it's painted (it's a tray app, but first-run should
+  // be visible). The tray menu can re-open it after you close the window.
+  w.on('ready-to-show', () => w.show())
   return w
 }
 
